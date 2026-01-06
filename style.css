@@ -1,0 +1,152 @@
+body{
+    background-color: whitesmoke;
+    margin: 0%;
+    padding: 0%;
+}/* الهيدر */
+.header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 70px;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 4px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* اللوجو */
+.header .logo {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    color: #0F172A;
+    font-size: 28px;
+}
+
+/* القائمة */
+.nav-menu ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu ul li {
+    position: relative;
+}
+
+.nav-menu ul li a {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    color: #0F172A;
+    text-decoration: none;
+    padding: 10px 0;
+    transition: color 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    color: #22C55E;
+}
+
+/* Dropdown */
+.nav-menu ul li .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #FFFFFF;
+    padding: 10px 0;
+    border-radius: 5px;
+    min-width: 180px;
+    box-shadow: rgba(0,0,0,0.15) 0px 4px 8px;
+}
+
+.nav-menu ul li .dropdown li {
+    padding: 5px 20px;
+}
+
+.nav-menu ul li .dropdown li a {
+    color: #0F172A;
+}
+
+.nav-menu ul li:hover .dropdown {
+    display: block;
+}
+
+/* البحث + تسجيل الدخول */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input {
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-family: 'Cairo', sans-serif;
+}
+
+.login-btn {
+    padding: 7px 15px;
+    border-radius: 5px;
+    border: none;
+    background-color: #22C55E;
+    color: #FFFFFF;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #16A34A;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .nav-menu ul {
+        display: none;
+        flex-direction: column;
+        background-color: #FFFFFF;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        box-shadow: rgba(0,0,0,0.2) 0px 4px 8px;
+    }
+
+    .nav-menu ul li {
+        padding: 10px 20px;
+    }
+
+    .nav-menu ul li .dropdown {
+        position: static;
+        box-shadow: none;
+    }
+
+    .hamburger {
+        display: block;
+        color: #0F172A;
+    }
+}
+
+/* عند تفعيل القائمة على الموبايل */
+.nav-menu.active ul {
+    display: flex;
+}

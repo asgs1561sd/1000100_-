@@ -1,0 +1,3538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsHub - المنصة العربية للتعليم الرياضي الاحترافي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/* ===== متغيرات التصميم ===== */
+:root {
+    --primary: #2C8CBF;
+    --primary-dark: #1A6A9C;
+    --primary-light: #4DA8D8;
+    --secondary: #F5A623;
+    --secondary-dark: #D18A0E;
+    --dark: #1A2B3C;
+    --dark-light: #2A3B4C;
+    --light: #FFFFFF;
+    --light-gray: #F8FAFC;
+    --gray: #E2E8F0;
+    --border: #CBD5E0;
+    --text: #2D3748;
+    --text-light: #718096;
+    --success: #38A169;
+    --warning: #ED8936;
+    --danger: #E53E3E;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+    --gradient-dark: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    --gradient-sport: linear-gradient(135deg, #2C8CBF 0%, #38A169 50%, #F5A623 100%);
+    --gradient-community: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ===== إعادة الضبط ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    color: var(--text);
+    background-color: var(--light);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+@media (min-width: 640px) {
+    .container {
+        max-width: 640px;
+        padding: 0 24px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 768px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1024px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .container {
+        max-width: 1280px;
+    }
+}
+
+/* ===== هيدر رياضي متكامل ===== */
+.site-header {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(15px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(44, 140, 191, 0.1);
+    height: 85px;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        height: 70px;
+        padding: 0 16px;
+    }
+}
+
+.header-scrolled {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    border-bottom-color: rgba(44, 140, 191, 0.2);
+    height: 75px;
+    background: rgba(255, 255, 255, 0.99);
+    backdrop-filter: blur(20px);
+}
+
+@media (max-width: 768px) {
+    .header-scrolled {
+        height: 65px;
+    }
+    
+    .header-scrolled .logo-simple {
+        font-size: 1.5rem;
+    }
+    
+    .header-scrolled .mobile-menu-btn {
+        transform: scale(0.95);
+    }
+}
+
+/* شريط التقدم الرياضي */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--gradient-sport);
+    z-index: 1001;
+    transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .progress-bar {
+        height: 2px;
+    }
+}
+
+/* محتوى الهيدر */
+.header-content {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 35px;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0;
+    }
+}
+
+/* الشعار الرياضي - تم التحديث */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 5px;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+.logo-simple {
+    font-size: 2.3rem;
+    font-weight: 900;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(44, 140, 191, 0.1);
+}
+
+@media (max-width: 768px) {
+    .logo {
+        order: 2;
+        margin: 0 auto;
+        position: absolute;
+        right: 50%;
+        transform: translateX(50%);
+    }
+    
+    .logo-simple {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-simple {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .logo-simple {
+        font-size: 1.5rem;
+    }
+}
+
+.logo-simple::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.logo:hover .logo-simple::after {
+    transform: scaleX(1);
+}
+
+/* القائمة الرياضية */
+.main-nav {
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .main-nav {
+        display: flex;
+        gap: 6px;
+        background: rgba(248, 250, 252, 0.9);
+        padding: 6px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-nav {
+        gap: 10px;
+        padding: 8px;
+    }
+}
+
+.nav-link {
+    padding: 10px 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.nav-link i {
+    font-size: 1.1rem;
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background: linear-gradient(135deg, rgba(44, 140, 191, 0.1) 0%, rgba(56, 161, 105, 0.05) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44, 140, 191, 0.1);
+}
+
+.nav-link:hover i {
+    transform: scale(1.1);
+}
+
+.nav-link.active {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(44, 140, 191, 0.2);
+}
+
+.nav-link.active i {
+    color: white;
+}
+
+.nav-link.active::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--secondary);
+    border-radius: 0 0 10px 10px;
+}
+
+/* ===== أزرار الهيدر الرياضية ===== */
+.header-actions {
+    display: none;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (min-width: 640px) {
+    .header-actions {
+        display: flex;
+    }
+}
+
+.btn {
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .btn {
+        padding: 9px 18px;
+        font-size: 0.9rem;
+    }
+}
+
+.btn-login {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid rgba(44, 140, 191, 0.3);
+    padding: 11px 22px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .btn-login {
+        padding: 9px 18px;
+    }
+}
+
+.btn-login:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 140, 191, 0.15);
+    background: rgba(44, 140, 191, 0.05);
+}
+
+.btn-login i {
+    transition: transform 0.3s ease;
+}
+
+.btn-login:hover i {
+    transform: translateX(-2px);
+}
+
+.btn-signup {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 11px 24px;
+    border: none;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(44, 140, 191, 0.25);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .btn-signup {
+        padding: 9px 20px;
+    }
+}
+
+.btn-signup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(44, 140, 191, 0.35);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+.btn-signup i {
+    transition: transform 0.3s ease;
+}
+
+.btn-signup:hover i {
+    transform: translateX(2px);
+}
+
+.btn-signup::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translate(50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-signup:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* زر القائمة المتنقلة الرياضي */
+.mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(44, 140, 191, 0.2);
+}
+
+@media (min-width: 640px) {
+    .mobile-menu-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        order: 3;
+        margin-right: 0;
+        width: 50px;
+        height: 50px;
+        background: var(--gradient-primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(44, 140, 191, 0.25);
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-menu-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-menu-btn {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+.mobile-menu-btn:hover {
+    transform: rotate(90deg);
+    box-shadow: 0 6px 20px rgba(44, 140, 191, 0.3);
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+/* تأثيرات اللمس للموبايل */
+@media (hover: none) and (pointer: coarse) {
+    .mobile-menu-btn:active {
+        transform: scale(0.95);
+        background: var(--primary-dark);
+    }
+
+    .nav-link:active {
+        background: rgba(44, 140, 191, 0.1);
+    }
+
+    .close-menu:active {
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* ===== القسم الرئيسي - تم التحديث لشاشات الهواتف ===== */
+.hero-section {
+    padding: 170px 0 100px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 120px 0 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 100px 0 40px;
+    }
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    background-image: 
+        radial-gradient(circle at 20% 80%, var(--primary-light) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--warning) 0%, transparent 50%);
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+}
+
+@media (min-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--primary);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    border: 2px solid rgba(44, 140, 191, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 768px) {
+    .hero-badge {
+        padding: 10px 20px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-badge {
+        padding: 8px 16px;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.8rem;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-title {
+        font-size: 1.6rem;
+    }
+}
+
+.hero-title span {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+    .hero-description {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        line-height: 1.6;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-description {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ===== تحديث أزرار الهيرو لشاشات الهواتف ===== */
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-buttons {
+        gap: 12px;
+        max-width: 100%;
+        padding: 0 5px;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-buttons {
+        gap: 10px;
+    }
+}
+
+.btn-hero-primary {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    min-height: 56px;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 768px) {
+    .btn-hero-primary {
+        width: 100%;
+        padding: 18px 20px;
+        font-size: 1rem;
+        min-height: 56px;
+        font-weight: 900;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(44, 140, 191, 0.25);
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-hero-primary {
+        padding: 16px 18px;
+        font-size: 0.95rem;
+        min-height: 54px;
+        border-radius: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .btn-hero-primary {
+        padding: 15px 16px;
+        font-size: 0.9rem;
+        min-height: 50px;
+        border-radius: 12px;
+    }
+}
+
+.btn-hero-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.btn-hero-primary:hover::before {
+    transform: translateX(0);
+}
+
+.btn-hero-primary span {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-hero-primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(44, 140, 191, 0.3);
+}
+
+.btn-hero-secondary {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    min-height: 56px;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 768px) {
+    .btn-hero-secondary {
+        width: 100%;
+        padding: 18px 20px;
+        font-size: 1rem;
+        min-height: 56px;
+        font-weight: 900;
+        border-radius: 14px;
+        border-width: 2.5px;
+        box-shadow: 0 4px 15px rgba(44, 140, 191, 0.15);
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-hero-secondary {
+        padding: 16px 18px;
+        font-size: 0.95rem;
+        min-height: 54px;
+        border-radius: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .btn-hero-secondary {
+        padding: 15px 16px;
+        font-size: 0.9rem;
+        min-height: 50px;
+        border-radius: 12px;
+    }
+}
+
+.btn-hero-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+}
+
+.btn-hero-secondary:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-hero-secondary:hover::before {
+    transform: translateX(0);
+}
+
+.btn-hero-secondary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(44, 140, 191, 0.2);
+}
+
+/* تأثيرات اللمس للموبايل على أزرار الهيرو */
+@media (hover: none) and (pointer: coarse) {
+    .btn-hero-primary:active {
+        transform: scale(0.98);
+        background: var(--primary-dark);
+        box-shadow: 0 4px 12px rgba(44, 140, 191, 0.4);
+    }
+    
+    .btn-hero-secondary:active {
+        transform: scale(0.98);
+        background: var(--primary-light);
+        color: white;
+        box-shadow: 0 4px 12px rgba(44, 140, 191, 0.3);
+    }
+}
+
+/* تحسينات للأجهزة ذات الشاشات الصغيرة جداً */
+@media (max-width: 320px) {
+    .btn-hero-primary,
+    .btn-hero-secondary {
+        padding: 14px 12px;
+        font-size: 0.85rem;
+        min-height: 48px;
+        border-radius: 11px;
+    }
+    
+    .btn-hero-primary span,
+    .btn-hero-secondary span {
+        gap: 8px;
+    }
+}
+
+/* تحسينات لعرض الأيقونات داخل الأزرار */
+.btn-hero-primary i,
+.btn-hero-secondary i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .btn-hero-primary i,
+    .btn-hero-secondary i {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-hero-primary i,
+    .btn-hero-secondary i {
+        font-size: 1rem;
+    }
+}
+
+.btn-hero-primary:hover i,
+.btn-hero-secondary:hover i {
+    transform: translateX(5px);
+}
+
+/* الشعار البصري */
+.hero-visual {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.visual-container {
+    position: relative;
+    width: 450px;
+    height: 450px;
+}
+
+@media (max-width: 1200px) {
+    .visual-container {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+.visual-circle {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.circle-1 {
+    width: 450px;
+    height: 450px;
+    background: linear-gradient(135deg, rgba(44, 140, 191, 0.1) 0%, rgba(245, 166, 35, 0.05) 100%);
+    border: 2px dashed rgba(44, 140, 191, 0.2);
+}
+
+.circle-2 {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(135deg, rgba(44, 140, 191, 0.15) 0%, rgba(245, 166, 35, 0.1) 100%);
+    border: 2px dashed rgba(245, 166, 35, 0.2);
+}
+
+.circle-3 {
+    width: 250px;
+    height: 250px;
+    background: var(--gradient-primary);
+    color: white;
+    font-size: 28px;
+    flex-direction: column;
+    gap: 15px;
+}
+
+@media (max-width: 1200px) {
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+    }
+    
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        font-size: 20px;
+    }
+}
+
+.circle-icon {
+    font-size: 48px;
+}
+
+@media (max-width: 1200px) {
+    .circle-icon {
+        font-size: 36px;
+    }
+}
+
+/* ===== قسم المميزات ===== */
+.features-section {
+    padding: 100px 0;
+    background-color: white;
+}
+
+@media (max-width: 768px) {
+    .features-section {
+        padding: 60px 0;
+    }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+@media (max-width: 768px) {
+    .section-header {
+        margin-bottom: 40px;
+    }
+}
+
+.section-badge {
+    display: inline-block;
+    background: var(--gradient-secondary);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    color: var(--dark);
+    margin-bottom: 20px;
+    font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+.section-subtitle {
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .section-subtitle {
+        font-size: 1.1rem;
+    }
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.feature-card {
+    background: white;
+    padding: 50px 35px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .feature-card {
+        padding: 40px 25px;
+    }
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(44, 140, 191, 0.1);
+    color: var(--primary);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-size: 32px;
+    transition: var(--transition);
+}
+
+@media (max-width: 768px) {
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+.feature-card:hover .feature-icon {
+    background: var(--gradient-primary);
+    color: white;
+    transform: rotate(15deg) scale(1.1);
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+    font-weight: 800;
+}
+
+@media (max-width: 768px) {
+    .feature-title {
+        font-size: 1.3rem;
+    }
+}
+
+.feature-description {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .feature-description {
+        font-size: 1rem;
+    }
+}
+
+/* ===== قسم التصنيفات ===== */
+.categories-section {
+    padding: 100px 0;
+    background-color: var(--light-gray);
+}
+
+@media (max-width: 768px) {
+    .categories-section {
+        padding: 60px 0;
+    }
+}
+
+.categories-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .categories-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.categories-title {
+    font-size: 2.8rem;
+    color: var(--dark);
+    font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    .categories-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-title {
+        font-size: 1.8rem;
+    }
+}
+
+.categories-nav {
+    display: flex;
+    gap: 15px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.category-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    border: 1px solid var(--border);
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.category-header {
+    background: var(--gradient-dark);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .category-header {
+        padding: 30px 20px;
+    }
+}
+
+.category-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+    animation: shine 3s infinite linear;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.category-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .category-icon {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+}
+
+.category-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+@media (max-width: 768px) {
+    .category-title {
+        font-size: 1.3rem;
+    }
+}
+
+.category-body {
+    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .category-body {
+        padding: 20px;
+    }
+}
+
+.category-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.category-count {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+/* ===== قسم الكورسات ===== */
+.courses-section {
+    padding: 100px 0;
+    background-color: white;
+}
+
+@media (max-width: 768px) {
+    .courses-section {
+        padding: 60px 0;
+    }
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 35px;
+}
+
+@media (min-width: 768px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.course-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.course-image {
+    height: 200px;
+    background: linear-gradient(135deg, #4DA8D8 0%, #1A6A9C 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .course-image {
+        height: 160px;
+    }
+}
+
+.course-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+}
+
+.course-level {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: var(--primary);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    z-index: 1;
+    box-shadow: var(--shadow-sm);
+}
+
+.course-content {
+    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .course-content {
+        padding: 20px;
+    }
+}
+
+.course-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(44, 140, 191, 0.1);
+    color: var(--primary);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.course-title {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--dark);
+    line-height: 1.4;
+    font-weight: 800;
+    min-height: 66px;
+}
+
+@media (max-width: 768px) {
+    .course-title {
+        font-size: 1.2rem;
+        min-height: auto;
+    }
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.course-price {
+    background: var(--gradient-secondary);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ===== قسم المجتمع - تم التعديل لتناسق الألوان ===== */
+.community-section {
+    padding: 120px 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .community-section {
+        padding: 80px 0;
+    }
+}
+
+.community-background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    background-image: 
+        radial-gradient(circle at 20% 30%, var(--primary) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, var(--secondary) 0%, transparent 50%);
+}
+
+.community-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 1024px) {
+    .community-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+    }
+}
+
+.community-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.community-network {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .community-network {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .community-network {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+.network-node {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid transparent;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.network-node:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.network-node:nth-child(1) {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    right: 20%;
+    background: var(--gradient-primary);
+    border-color: white;
+}
+
+.network-node:nth-child(2) {
+    width: 80px;
+    height: 80px;
+    top: 40%;
+    right: 60%;
+    background: var(--gradient-secondary);
+    border-color: white;
+}
+
+.network-node:nth-child(3) {
+    width: 90px;
+    height: 90px;
+    top: 70%;
+    right: 30%;
+    background: linear-gradient(135deg, var(--success) 0%, #27AE60 100%);
+    border-color: white;
+}
+
+.network-node:nth-child(4) {
+    width: 70px;
+    height: 70px;
+    top: 30%;
+    right: 70%;
+    background: linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%);
+    border-color: white;
+}
+
+.network-node:nth-child(5) {
+    width: 85px;
+    height: 85px;
+    top: 60%;
+    right: 50%;
+    background: linear-gradient(135deg, var(--warning) 0%, #F39C12 100%);
+    border-color: white;
+}
+
+.network-node i {
+    color: white;
+    font-size: 24px;
+}
+
+@media (max-width: 768px) {
+    .network-node {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    
+    .network-node i {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .network-node {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .network-node i {
+        font-size: 18px;
+    }
+}
+
+.network-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.network-line {
+    position: absolute;
+    background: linear-gradient(90deg, var(--primary-light) 0%, transparent 100%);
+    height: 2px;
+    transform-origin: right center;
+    opacity: 0.3;
+}
+
+.network-line:nth-child(1) {
+    width: 150px;
+    top: 25%;
+    right: 25%;
+    transform: rotate(-30deg);
+}
+
+.network-line:nth-child(2) {
+    width: 120px;
+    top: 45%;
+    right: 55%;
+    transform: rotate(45deg);
+}
+
+.network-line:nth-child(3) {
+    width: 180px;
+    top: 75%;
+    right: 35%;
+    transform: rotate(-15deg);
+}
+
+.network-line:nth-child(4) {
+    width: 100px;
+    top: 35%;
+    right: 75%;
+    transform: rotate(60deg);
+}
+
+.network-line:nth-child(5) {
+    width: 130px;
+    top: 65%;
+    right: 55%;
+    transform: rotate(-45deg);
+}
+
+.community-content {
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .community-content {
+        text-align: right;
+    }
+}
+
+.community-header .section-badge {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.community-features {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.community-feature {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .community-feature {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}
+
+.community-feature:hover {
+    transform: translateX(-10px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.community-feature-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(44, 140, 191, 0.1);
+    color: var(--primary);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.community-feature:hover .community-feature-icon {
+    background: var(--gradient-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.community-feature-content {
+    flex: 1;
+}
+
+.community-feature-title {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.community-feature-desc {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.community-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 40px 0;
+    padding: 30px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .community-stats {
+        flex-direction: column;
+        gap: 25px;
+    }
+}
+
+.community-stat {
+    text-align: center;
+}
+
+.community-stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.community-stat-text {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.community-action {
+    margin-top: 40px;
+}
+
+.btn-community {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 20px 50px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 8px 25px rgba(44, 140, 191, 0.25);
+    position: relative;
+    overflow: hidden;
+    min-height: 65px;
+}
+
+@media (max-width: 768px) {
+    .btn-community {
+        padding: 18px 40px;
+        font-size: 1.1rem;
+        min-height: 60px;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.btn-community::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.btn-community:hover::before {
+    transform: translateX(0);
+}
+
+.btn-community span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-community:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(44, 140, 191, 0.4);
+}
+
+.btn-community:active {
+    transform: translateY(-2px);
+}
+
+/* تحديث لون النص التفسيري */
+.community-action p {
+    margin-top: 15px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* ===== قسم المساهمة ===== */
+.contribute-section {
+    padding: 100px 0;
+    background: white;
+}
+
+@media (max-width: 768px) {
+    .contribute-section {
+        padding: 60px 0;
+    }
+}
+
+.contribute-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 35px;
+}
+
+@media (min-width: 768px) {
+    .contribute-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .contribute-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.contribute-card {
+    background: white;
+    padding: 50px 35px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .contribute-card {
+        padding: 40px 25px;
+    }
+}
+
+.contribute-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-8px);
+}
+
+.contribute-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+}
+
+.contribute-card:hover::before {
+    transform: scaleX(1);
+}
+
+.contribute-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(44, 140, 191, 0.1);
+    color: var(--primary);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 32px;
+    transition: var(--transition);
+}
+
+@media (max-width: 768px) {
+    .contribute-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+.contribute-card:hover .contribute-icon {
+    background: var(--gradient-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.contribute-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--dark);
+    font-weight: 800;
+}
+
+@media (max-width: 768px) {
+    .contribute-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===== الفوتر ===== */
+.site-footer {
+    background: var(--gradient-dark);
+    color: white;
+    padding: 80px 0 40px;
+    position: relative;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 60px 0 30px;
+    }
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-primary);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+@media (min-width: 768px) {
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .footer-content {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.footer-column h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: white;
+    position: relative;
+    padding-bottom: 15px;
+    font-weight: 800;
+}
+
+.footer-column h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(-10px);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .social-link {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+.social-link:hover {
+    background: var(--gradient-primary);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #95a5a6;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .footer-bottom {
+        padding-top: 30px;
+    }
+}
+
+/* ===== القائمة المتنقلة الرياضية ===== */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100%;
+    background: white;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 30px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-xl);
+}
+
+@media (max-width: 480px) {
+    .mobile-menu {
+        width: 280px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu {
+        width: 100%;
+        max-width: 320px;
+        right: -100%;
+    }
+
+    .mobile-menu.active {
+        right: 0;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            right: -100%;
+        }
+        to {
+            right: 0;
+        }
+    }
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--light-gray);
+    background: var(--gradient-primary);
+    margin: -30px -30px 30px -30px;
+    padding: 30px;
+}
+
+@media (max-width: 480px) {
+    .mobile-menu-header {
+        margin: -20px -20px 20px -20px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-header {
+        padding: 20px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.mobile-menu-header .logo-simple {
+    color: white;
+    -webkit-text-fill-color: white;
+    background: none;
+}
+
+.close-menu {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: white;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .close-menu {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .close-menu {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+.close-menu:hover {
+    background: white;
+    color: var(--primary);
+    transform: rotate(90deg);
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.mobile-nav .nav-link {
+    padding: 16px 20px;
+    background: var(--light-gray);
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    justify-content: space-between;
+}
+
+.mobile-nav .nav-link i {
+    color: var(--primary);
+}
+
+.mobile-nav .nav-link:hover,
+.mobile-nav .nav-link.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateX(-8px);
+}
+
+.mobile-nav .nav-link:hover i,
+.mobile-nav .nav-link.active i {
+    color: white;
+    transform: translateX(-5px);
+}
+
+.mobile-auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-auth-buttons .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 1rem;
+}
+
+/* ===== مودال التسجيل - تصميم رياضي ===== */
+.auth-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.auth-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    padding: 50px 40px;
+    box-shadow: var(--shadow-xl);
+    transform: translateY(30px);
+    transition: transform 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-primary);
+}
+
+.close-modal {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: var(--light-gray);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.modal-title {
+    font-size: 2.2rem;
+    color: var(--dark);
+    margin-bottom: 10px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.modal-subtitle {
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+.form-group input {
+    padding: 16px 20px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--light-gray);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(44, 140, 191, 0.1);
+}
+
+.auth-submit {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+.auth-submit:hover::before {
+    transform: translateX(0);
+}
+
+.auth-submit span {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-divider {
+    text-align: center;
+    position: relative;
+    margin: 20px 0;
+    color: var(--text-light);
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 45%;
+    height: 1px;
+    background: var(--border);
+}
+
+.auth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 45%;
+    height: 1px;
+    background: var(--border);
+}
+
+.social-auth {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.social-auth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.social-auth-btn:hover {
+    border-color: var(--primary);
+    background: rgba(44, 140, 191, 0.05);
+    transform: translateY(-2px);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--text-light);
+}
+
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم الرياضي -->
+    <div class="progress-bar"></div>
+
+    <!-- الهيدر -->
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <div class="header-content">
+                <button class="mobile-menu-btn" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- الشعار الرياضي -->
+                <a href="#" class="logo">
+                    <div class="logo-simple">SportsHub</div>
+                </a>
+
+                <nav class="main-nav">
+                    <a href="#home" class="nav-link active">
+                        <i class="fas fa-home"></i> الرئيسية
+                    </a>
+                    <a href="#features" class="nav-link">
+                        <i class="fas fa-star"></i> المميزات
+                    </a>
+                    <a href="#categories" class="nav-link">
+                        <i class="fas fa-th-large"></i> التصنيفات
+                    </a>
+                    <a href="#courses" class="nav-link">
+                        <i class="fas fa-book-open"></i> الكورسات
+                    </a>
+                    <a href="#community" class="nav-link">
+                        <i class="fas fa-users"></i> المجتمع
+                    </a>
+                </nav>
+
+                <div class="header-actions">
+                    <!-- إضافة شارة الإشعارات -->
+                    <button class="btn btn-login" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </button>
+                    <button class="btn btn-signup" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> انضم الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قائمة الجوال -->
+    <div class="mobile-menu-overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <!-- الشعار في القائمة المتنقلة -->
+            <a href="#" class="logo">
+                <div class="logo-simple">SportsHub</div>
+            </a>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="mobile-nav">
+            <a href="#home" class="nav-link active">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="#features" class="nav-link">
+                <i class="fas fa-star"></i> المميزات
+            </a>
+            <a href="#categories" class="nav-link">
+                <i class="fas fa-th-large"></i> التصنيفات
+            </a>
+            <a href="#courses" class="nav-link">
+                <i class="fas fa-book-open"></i> الكورسات
+            </a>
+            <a href="#community" class="nav-link">
+                <i class="fas fa-users"></i> المجتمع
+            </a>
+        </nav>
+
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-login" id="mobileLoginBtn">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+            <button class="btn btn-signup" id="mobileSignupBtn">
+                <i class="fas fa-user-plus"></i> حساب جديد
+            </button>
+        </div>
+    </div>
+
+    <!-- مودال التسجيل والدخول -->
+    <div class="auth-modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="modal-title" id="modalTitle">مرحباً بك في SportsHub</h2>
+            <p class="modal-subtitle" id="modalSubtitle">انضم إلى مجتمعنا الرياضي وابدأ رحلتك نحو الاحتراف</p>
+            
+            <form class="auth-form" id="authForm">
+                <div class="form-group">
+                    <label for="authName">الاسم الكامل</label>
+                    <input type="text" id="authName" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="authEmail">البريد الإلكتروني</label>
+                    <input type="email" id="authEmail" placeholder="example@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="authPassword">كلمة المرور</label>
+                    <input type="password" id="authPassword" placeholder="أدخل كلمة مرور قوية" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="authConfirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="authConfirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                </div>
+                
+                <button type="submit" class="auth-submit" id="authSubmitBtn">
+                    <i class="fas fa-rocket"></i>
+                    <span id="submitText">ابدأ الرحلة الآن</span>
+                </button>
+                
+                <div class="auth-divider">
+                    أو سجل الدخول باستخدام
+                </div>
+                
+                <div class="social-auth">
+                    <button type="button" class="social-auth-btn">
+                        <i class="fab fa-google" style="color: #DB4437;"></i>
+                        Google
+                    </button>
+                    <button type="button" class="social-auth-btn">
+                        <i class="fab fa-twitter" style="color: #1DA1F2;"></i>
+                        Twitter
+                    </button>
+                </div>
+                
+                <div class="auth-footer">
+                    <p id="authFooterText">لديك حساب بالفعل؟ <a href="#" id="switchAuthLink">سجل الدخول</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero-section" id="home">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-rocket"></i> منصة رياضية تحت التطوير
+                    </div>
+                    <h1 class="hero-title">ابني مهاراتك <span>الرياضية</span> باحترافية</h1>
+                    <p class="hero-description">انضم إلى الثورة الرياضية التعليمية! منصة متكاملة تجمع بين أحدث منهجيات التدريب الرياضي والتقنيات الحديثة لتحقيق أفضل النتائج.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-hero-primary" id="startLearning">
+                            <i class="fas fa-play-circle"></i> <span>ابدأ التعلم الآن</span>
+                        </button>
+                        <button class="btn btn-hero-secondary" id="exploreCourses">
+                            <i class="fas fa-eye"></i> <span>استكشاف الكورسات</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-container">
+                        <div class="visual-circle circle-1"></div>
+                        <div class="visual-circle circle-2"></div>
+                        <div class="visual-circle circle-3">
+                            <div style="font-weight: 900; font-size: 35px;">مدرب محترف</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">لماذا SportsHub؟</div>
+                <h2 class="section-title">منصة رياضية شاملة لكل متطلباتك</h2>
+                <p class="section-subtitle">نوفر بيئة تعليمية متكاملة تجمع بين العلم والتطبيق العملي</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">تعلم ذكي</h3>
+                    <p class="feature-description">أنظمة تعلم ذكية تتكيف مع مستواك وتقدمك، مع تقارير مفصلة عن أدائك وتحسينات مقترحة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="feature-title">مدربون محترفون</h3>
+                    <p class="feature-description">تعلم من نخبة المدربين المعتمدين دولياً بأحدث المنهجيات العلمية في التدريب الرياضي.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="feature-title">دروس عالية الجودة</h3>
+                    <p class="feature-description">دروس مرئية عالية الدقة مع شرح تفصيلي لكل تمرين وتقنية، من زوايا متعددة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التصنيفات -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="categories-header">
+                <h2 class="categories-title">استكشف تصنيفاتنا الرياضية</h2>
+                <div class="categories-nav">
+                    <button class="btn btn-secondary">عرض الكل</button>
+                    <button class="btn btn-login">المزيد</button>
+                </div>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h3 class="category-title">كرة القدم</h3>
+                    </div>
+                    <div class="category-body">
+                        <p>إتقان أساسيات الكرة، التكتيكات الحديثة، المهارات الفردية، واللياقة الخاصة بلاعبي كرة القدم.</p>
+                        <div class="category-stats">
+                            <span class="category-count">18 كورس</span>
+                            <span><i class="fas fa-users"></i> 3+ متدرب</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3 class="category-title">اللياقة البدنية</h3>
+                    </div>
+                    <div class="category-body">
+                        <p>برامج تمارين شاملة للقوة، التحمل، المرونة، واللياقة العامة مع خطط تغذية مصاحبة.</p>
+                        <div class="category-stats">
+                            <span class="category-count">22 كورس</span>
+                            <span><i class="fas fa-users"></i> 5+ متدرب</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-swimmer"></i>
+                        </div>
+                        <h3 class="category-title">السباحة والرياضات المائية</h3>
+                    </div>
+                    <div class="category-body">
+                        <p>تعلم جميع تقنيات السباحة، تدريبات التحمل المائي، والرياضات المائية المختلفة.</p>
+                        <div class="category-stats">
+                            <span class="category-count">12 كورس</span>
+                            <span><i class="fas fa-users"></i> 100+ متدرب</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الكورسات -->
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">الكورسات المميزة</div>
+                <h2 class="section-title">ابدأ رحلتك مع أفضل الكورسات</h2>
+                <p class="section-subtitle">اختر من بين مجموعة متنوعة من الكورسات المصممة خصيصاً لمستواك وأهدافك</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <div class="course-level">مبتدئ</div>
+                        <div class="course-price">مجاني</div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">
+                            <i class="fas fa-futbol"></i> كرة القدم
+                        </span>
+                        <h3 class="course-title">أساسيات كرة القدم: من الصفر إلى الاحتراف</h3>
+                        <p>دورة شاملة تغطي جميع أساسيات كرة القدم مع تمارين عملية وتقنيات حديثة.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 24 ساعة</span>
+                            <span><i class="fas fa-users"></i> 100 متدرب</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image">
+                        <div class="course-level">متوسط</div>
+                        <div class="course-price">lمجانا</div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">
+                            <i class="fas fa-dumbbell"></i> اللياقة البدنية
+                        </span>
+                        <h3 class="course-title">التمارين المنزلية المتقدمة بدون معدات</h3>
+                        <p>برنامج تمارين متكامل يمكن أداؤه في أي مكان لبناء القوة والتحمل.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 18 ساعة</span>
+                            <span><i class="fas fa-users"></i> 95 متدرب</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image">
+                        <div class="course-level">متقدم</div>
+                        <div class="course-price">$79</div>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">
+                            <i class="fas fa-apple-alt"></i> التغذية الرياضية
+                        </span>
+                        <h3 class="course-title">التغذية المتقدمة للرياضيين المحترفين</h3>
+                        <p>تعلم كيفية تصميم خطط تغذية متكاملة لتحقيق أقصى أداء رياضي.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 30 ساعة</span>
+                            <span><i class="fas fa-users"></i> 105 متدرب</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تأثيرنا -->
+    <section class="impact-section" id="impact">
+        <!-- محتوى قسم تأثيرنا من الكود السابق -->
+        <!-- تم حذف المحتوى للاختصار -->
+    </section>
+
+    <!-- قسم المجتمع - تم التطوير -->
+    <section class="community-section" id="community">
+        <div class="community-background"></div>
+        <div class="container">
+            <div class="community-container">
+                <div class="community-visual">
+                    <div class="community-network">
+                        <div class="network-lines">
+                            <div class="network-line"></div>
+                            <div class="network-line"></div>
+                            <div class="network-line"></div>
+                            <div class="network-line"></div>
+                            <div class="network-line"></div>
+                        </div>
+                        <div class="network-node">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="network-node">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="network-node">
+                            <i class="fas fa-swimmer"></i>
+                        </div>
+                        <div class="network-node">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="network-node">
+                            <i class="fas fa-basketball-ball"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="community-content">
+                    <div class="community-header">
+                        <div class="section-badge">انضم لمجتمعنا</div>
+                        <h2 class="section-title">مجتمع رياضي تفاعلي</h2>
+                        <p class="section-subtitle">تواصل مع متدربين آخرين، شارك تجاربك، واحصل على الدعم والتحفيز من المدربين والمتدربين.</p>
+                    </div>
+                    
+                    <div class="community-features">
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="community-feature-content">
+                                <h3 class="community-feature-title">مناقشات تفاعلية</h3>
+                                <p class="community-feature-desc">شارك في مناقشات مثمرة حول أحدث التقنيات الرياضية والتكتيكات الحديثة.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <div class="community-feature-content">
+                                <h3 class="community-feature-title">دعم متبادل</h3>
+                                <p class="community-feature-desc">احصل على الدعم والتشجيع من أعضاء المجتمع وتعلم من تجاربهم.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="community-feature-content">
+                                <h3 class="community-feature-title">فعاليات أسبوعية</h3>
+                                <p class="community-feature-desc">شارك في ورش العمل والمسابقات والفعاليات الرياضية المتنوعة.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="community-stats">
+                        <div class="community-stat">
+                            <div class="community-stat-number">100+</div>
+                            <div class="community-stat-text">عضو نشط</div>
+                        </div>
+                        <div class="community-stat">
+                            <div class="community-stat-number">500+</div>
+                            <div class="community-stat-text">موضوع شهرياً</div>
+                        </div>
+                        <div class="community-stat">
+                            <div class="community-stat-number">24/7</div>
+                            <div class="community-stat-text">تفاعل مستمر</div>
+                        </div>
+                    </div>
+                    
+                    <div class="community-action">
+                        <button class="btn-community" id="joinCommunityBtn">
+                            <i class="fas fa-users"></i>
+                            <span>انضم لمجتمعنا الآن</span>
+                        </button>
+                        <p style="margin-top: 15px; color: var(--text-light); font-size: 0.9rem;">
+                            انضم مجاناً وابدأ بالتواصل مع آلاف الرياضيين العرب
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المساهمة -->
+    <section class="contribute-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">ساهم معنا</div>
+                <h2 class="section-title">شارك في بناء المنصة</h2>
+                <p class="section-subtitle">ساعدنا في بناء أفضل منصة رياضية عربية من خلال المساهمة بمهاراتك</p>
+            </div>
+            <div class="contribute-grid">
+                <div class="contribute-card">
+                    <div class="contribute-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="contribute-title">كن مدرباً</h3>
+                    <p>شارك خبرتك ومعرفتك مع آلاف المتدربين المتحمسين للتعلم.</p>
+                    <button class="btn btn-secondary" style="margin-top: 25px;">
+                        <i class="fas fa-user-tie"></i> التقديم كمدرب
+                    </button>
+                </div>
+                <div class="contribute-card">
+                    <div class="contribute-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="contribute-title">ساهم بالتطوير</h3>
+                    <p>ساعد في تطوير المنصة وتحسين تجربة المستخدم.</p>
+                    <button class="btn btn-secondary" style="margin-top: 25px;">
+                        <i class="fas fa-laptop-code"></i> المساهمة التقنية
+                    </button>
+                </div>
+                <div class="contribute-card">
+                    <div class="contribute-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="contribute-title">شارك برأيك</h3>
+                    <p>أخبرنا بملاحظاتك ومقترحاتك لتحسين المنصة.</p>
+                    <button class="btn btn-secondary" style="margin-top: 25px;">
+                        <i class="fas fa-lightbulb"></i> تقديم مقترح
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن SportsHub</h3>
+                    <p style="color: #bdc3c7; line-height: 1.7; margin-bottom: 20px;">
+                        منصة تعليمية رياضية عربية تهدف إلى تمكين المتدربين العرب من بناء مهاراتهم الرياضية بطريقة علمية ومنهجية.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
+                        <li><a href="#categories"><i class="fas fa-chevron-left"></i> التصنيفات</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-left"></i> الكورسات</a></li>
+                        <li><a href="#community"><i class="fas fa-chevron-left"></i> المجتمع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>الفئات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-futbol"></i> كرة القدم</a></li>
+                        <li><a href="#"><i class="fas fa-dumbbell"></i> اللياقة البدنية</a></li>
+                        <li><a href="#"><i class="fas fa-basketball-ball"></i> كرة السلة</a></li>
+                        <li><a href="#"><i class="fas fa-swimmer"></i> السباحة</a></li>
+                        <li><a href="#"><i class="fas fa-apple-alt"></i> التغذية الرياضية</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i>  المزيد من الرياضات </a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>تواصل معنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@sportshub.com"><i class="fas fa-envelope"></i> info@sportshub.com</a></li>
+                        <li><a href="tel:+966500000000"><i class="fas fa-phone"></i> قريبا</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> الوطن العربي</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> 24/7 دعم فني</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="currentYear">2025</span> SportsHub. جميع الحقوق محفوظة. | 
+                <a href="#" style="color: #95a5a6; text-decoration: none;">سياسة الخصوصية</a> | 
+                <a href="#" style="color: #95a5a6; text-decoration: none;">شروط الاستخدام</a></p>
+                <p style="margin-top: 15px; font-size: 0.9rem;">
+                    <i class="fas fa-heart" style="color: #e74c3c;"></i> صنع بحب لخدمة المجتمع الرياضي العربي
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== شريط التقدم الرياضي =====
+        const progressBar = document.querySelector('.progress-bar');
+        
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        });
+
+        // ===== نظام القائمة المتنقلة =====
+        const menuToggle = document.getElementById('menuToggle');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        overlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.mobile-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // ===== نظام مودال التسجيل =====
+        const authModal = document.getElementById('authModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const submitText = document.getElementById('submitText');
+        const authFooterText = document.getElementById('authFooterText');
+        const switchAuthLink = document.getElementById('switchAuthLink');
+        const authForm = document.getElementById('authForm');
+        const authNameField = document.getElementById('authName');
+        const authConfirmPasswordField = document.getElementById('authConfirmPassword');
+
+        let isLoginMode = false;
+
+        // فتح مودال التسجيل
+        function openSignupModal() {
+            isLoginMode = false;
+            modalTitle.textContent = 'مرحباً بك في SportsHub';
+            modalSubtitle.textContent = 'انضم إلى مجتمعنا الرياضي وابدأ رحلتك نحو الاحتراف';
+            submitText.textContent = 'ابدأ الرحلة الآن';
+            authFooterText.innerHTML = 'لديك حساب بالفعل؟ <a href="#" id="switchAuthLink">سجل الدخول</a>';
+            
+            // إظهار حق الاسم وتأكيد كلمة المرور
+            authNameField.parentElement.style.display = 'flex';
+            authConfirmPasswordField.parentElement.style.display = 'flex';
+            
+            authModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // فتح مودال تسجيل الدخول
+        function openLoginModal() {
+            isLoginMode = true;
+            modalTitle.textContent = 'مرحباً بعودتك!';
+            modalSubtitle.textContent = 'سجل دخولك لمواصلة رحلتك الرياضية';
+            submitText.textContent = 'سجل الدخول';
+            authFooterText.innerHTML = 'ليس لديك حساب؟ <a href="#" id="switchAuthLink">أنشئ حساباً جديداً</a>';
+            
+            // إخفاء حق الاسم وتأكيد كلمة المرور
+            authNameField.parentElement.style.display = 'none';
+            authConfirmPasswordField.parentElement.style.display = 'none';
+            
+            authModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق المودال
+        closeModal.addEventListener('click', () => {
+            authModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // إغلاق المودال عند النقر خارج المحتوى
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // تبديل بين وضعي التسجيل والدخول
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.id === 'switchAuthLink') {
+                e.preventDefault();
+                if (isLoginMode) {
+                    openSignupModal();
+                } else {
+                    openLoginModal();
+                }
+            }
+        });
+
+        // معالجة إرسال النموذج
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = authNameField.value;
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const confirmPassword = authConfirmPasswordField.value;
+            
+            if (!isLoginMode && password !== confirmPassword) {
+                alert('⚠️ كلمة المرور غير متطابقة');
+                return;
+            }
+            
+            if (isLoginMode) {
+                // محاكاة تسجيل الدخول
+                alert(`🎉 تم تسجيل الدخول بنجاح!\n\nمرحباً بك مجدداً في SportsHub`);
+            } else {
+                // محاكاة إنشاء حساب
+                alert(`🎉 تم إنشاء حسابك بنجاح!\n\nمرحباً بك ${name} في SportsHub`);
+            }
+            
+            authModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            authForm.reset();
+        });
+
+        // ===== ربط الأزرار بالمودال =====
+        document.getElementById('signupBtn').addEventListener('click', openSignupModal);
+        document.getElementById('loginBtn').addEventListener('click', openLoginModal);
+        document.getElementById('mobileSignupBtn').addEventListener('click', openSignupModal);
+        document.getElementById('mobileLoginBtn').addEventListener('click', openLoginModal);
+
+        // إغلاق قائمة الموبايل عند فتح المودال من القائمة
+        document.getElementById('mobileSignupBtn').addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        document.getElementById('mobileLoginBtn').addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // ===== تحديث السنة =====
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ===== نظام التمرير السلس =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.getElementById('siteHeader').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== تأثيرات الهيدر عند التمرير =====
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('siteHeader');
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // تأثير التلاشي عند التمرير
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+            
+            // تحديث تأثير البلور
+            if (window.scrollY > 100) {
+                header.style.backdropFilter = 'blur(15px)';
+            } else {
+                header.style.backdropFilter = 'blur(10px)';
+            }
+            
+            // تحديث الروابط النشطة
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== نظام الأزرار =====
+        document.getElementById('startLearning').addEventListener('click', () => {
+            document.getElementById('courses').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        document.getElementById('exploreCourses').addEventListener('click', () => {
+            document.getElementById('courses').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // ===== تأثيرات الظهور =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // تطبيق التأثيرات على البطاقات
+            document.querySelectorAll('.feature-card, .category-card, .course-card, .community-feature, .contribute-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // ===== تأثيرات إضافية للهيدر =====
+        const headerButtons = document.querySelectorAll('.btn-login, .btn-signup');
+        
+        headerButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // تأثير عند النقر على روابط القائمة
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // إزالة النشط من جميع الروابط
+                navLinks.forEach(l => l.classList.remove('active'));
+                // إضافة النشط للرابط الحالي
+                this.classList.add('active');
+                
+                // تأثير اهتزاز خفيف
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // ===== دعم اللمس على الأجهزة المحمولة =====
+        if ('ontouchstart' in window) {
+            document.documentElement.classList.add('touch-device');
+            
+            // تحسين تجربة النقر على الموبايل
+            document.querySelectorAll('.btn, .nav-link').forEach(element => {
+                element.style.minHeight = '44px';
+                element.style.minWidth = '44px';
+            });
+        }
+
+        // ===== تأثيرات قسم المجتمع =====
+        // تأثير تحريك العقد الشبكية
+        const networkNodes = document.querySelectorAll('.network-node');
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateNetworkNodes() {
+            networkNodes.forEach((node, index) => {
+                const rect = node.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const distanceX = mouseX - centerX;
+                const distanceY = mouseY - centerY;
+                const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+                
+                if (distance < 200) {
+                    const force = (200 - distance) / 200;
+                    const angle = Math.atan2(distanceY, distanceX);
+                    
+                    const moveX = Math.cos(angle) * force * 10;
+                    const moveY = Math.sin(angle) * force * 10;
+                    
+                    node.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 + force * 0.1})`;
+                } else {
+                    node.style.transform = 'translate(0, 0) scale(1)';
+                }
+            });
+            
+            requestAnimationFrame(animateNetworkNodes);
+        }
+
+        // بدء تأثير حركة العقد
+        setTimeout(() => {
+            animateNetworkNodes();
+        }, 1000);
+
+        // ===== زر انضم للمجتمع =====
+        document.getElementById('joinCommunityBtn').addEventListener('click', function() {
+            // تأثير اهتزاز عند النقر
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+            
+            // محاكاة عملية الانضمام
+            setTimeout(() => {
+                alert('🎉 تم تسجيل طلب انضمامك للمجتمع!\n\nسنرسل لك بريداً إلكترونياً لتأكيد العضوية خلال 24 ساعة.\n\nمرحباً بك في مجتمع SportsHub!');
+            }, 300);
+        });
+
+        // ===== تأثيرات ظهور إضافية =====
+        const communityObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const communityFeatures = document.querySelectorAll('.community-feature');
+                    const communityStats = document.querySelectorAll('.community-stat');
+                    
+                    communityFeatures.forEach((feature, index) => {
+                        setTimeout(() => {
+                            feature.style.opacity = '1';
+                            feature.style.transform = 'translateX(0)';
+                        }, index * 200);
+                    });
+                    
+                    communityStats.forEach((stat, index) => {
+                        setTimeout(() => {
+                            stat.style.opacity = '1';
+                            stat.style.transform = 'translateY(0)';
+                        }, 600 + (index * 100));
+                    });
+                    
+                    communityObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        // مراقبة قسم المجتمع
+        const communitySection = document.getElementById('community');
+        communityObserver.observe(communitySection);
+    </script>
+</body>
+</html>
